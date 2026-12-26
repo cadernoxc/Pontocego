@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PONTO CEGO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0a0a0a;color:#fff}
+.wrap{max-width:480px;width:100%;margin:auto;padding:20px 16px}
+.logo{font-weight:900;font-size:28px}.logo span{color:#C6F135}
+.card{background:#161616;border:1px solid #2a2a2a;border-radius:20px;padding:18px;margin-top:20px}
+button{width:100%;min-height:56px;padding:14px 16px;border:0;border-radius:14px;background:#C6F135;font-weight:800;font-size:16px;line-height:1.4;margin-top:12px;white-space:normal}
+.alt{background:#222;color:#fff;text-align:left;font-weight:400}
+.small{color:#aaa;font-size:14px;line-height:1.5}
+.bar{height:8px;background:#222;border-radius:99px;overflow:hidden}
+.bar div{height:100%;background:#C6F135}
+</style></head><body><div class="wrap">
+<div class="logo">PONTO <span>CEGO</span></div>
+<p class="small">ENEM para quem é inteligente e não tem tempo para desperdiçar.</p>
+<div id="app"></div></div>
+<script>
+const Q=[
+{t:"Leitores de jornal impresso caíram e o consumo por celular cresceu. Ainda assim, muitos jovens confiam mais em veículos tradicionais que em redes sociais.",q:"Segundo o texto:",a:["Jovens abandonaram jornais por não confiarem neles","Celular é a forma mais confiável","Apesar da mudança de formato, a confiança em veículos tradicionais permanece","Redes sociais são a fonte mais confiável","A queda foi causada pela falta de confiança"],c:2,e:"Inventam uma causa que o texto não disse."},
+{t:"A escola não deve apenas transmitir conteúdos. Ao promover debates, também forma cidadãos capazes de questionar informações.",q:"Ideia central:",a:["Abandonar conteúdos","Função além de transmitir conteúdos: formar cidadãos críticos","Só forma cidadãos com debates","Transmitir só por debates","Não deve questionar"],c:1,e:"Não apenas significa somar, não abandonar."},
+{t:"Até os alunos da escola pública conseguiram boas notas neste ano.",q:"O até pressupõe que:",a:["Todos tiraram boas notas, sem exceção","Havia expectativa de mais dificuldade para eles","Eles são melhores que os da particular","A nota foi causada só pela escola","Nenhum da particular conseguiu"],c:1,e:"Até revela expectativa baixa. Não garante todos."}
+];
+let i=0,score=0,log=[];const app=document.getElementById('app');
+function home(){app.innerHTML='<div class="card"><p class="small">SEU PONTO CEGO HOJE</p><h2>Português: pegadinhas e implícito</h2><p class="small">Responda e marque sua confiança.</p><button onclick="start()">Começar sprint</button></div>'}
+function start(){i=0;score=0;log=[];show()}
+function show(){let x=Q[i];app.innerHTML='<div class="bar"><div style="width:'+(i/Q.length*100)+'%"></div></div><div class="card"><p class="small">Questão '+(i+1)+'/'+Q.length+'</p><p>'+x.t+'</p><h3>'+x.q+'</h3>'+x.a.map((a,n)=>'<button class="alt" onclick="pick('+n+')">'+"ABCDE"[n]+') '+a+'</button>').join('')+'</div>'}
+function pick(n){let x=Q[i],ok=n===x.c;if(ok)score++;log.push({ok});app.innerHTML='<div class="card"><h2>'+(ok?"Acertou":"Ponto cego encontrado")+'</h2><p class="small">'+x.e+'</p><p>Qual era sua confiança?</p><button class="alt" onclick="next(\'baixa\')">Baixa</button><button class="alt" onclick="next(\'media\')">Média</button><button class="alt" onclick="next(\'alta\')">Alta</button></div>'}
+function next(c){log[log.length-1].conf=c;i++;i<Q.length?show():end()}
+function end(){let b=log.filter(x=>!x.ok&&x.conf==='alta').length;app.innerHTML='<div class="card"><p class="small">RESULTADO</p><h1>'+score+'/'+Q.length+'</h1><p class="small">Erros com confiança alta: '+b+'</p><button onclick="home()">Voltar</button></div>'}
+home();
+</script></body></html>
